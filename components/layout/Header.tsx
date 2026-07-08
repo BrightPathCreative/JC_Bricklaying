@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
@@ -165,8 +166,10 @@ export function Header() {
         </div>
       </div>
 
-      {/* Mobile drawer */}
-      {mobileOpen && (
+      {/* Mobile drawer — portalled to <body> because the header's backdrop-blur
+          creates a containing block that would otherwise trap `fixed` inside it */}
+      {mobileOpen &&
+        createPortal(
         <div className="fixed inset-0 z-50 lg:hidden">
           <div
             className="absolute inset-0 bg-brand-dark/60"
@@ -242,7 +245,8 @@ export function Header() {
               </Button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </header>
   )
