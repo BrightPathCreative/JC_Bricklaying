@@ -8,6 +8,7 @@ import { pageMetadata, PAGE_META } from '@/lib/metadata'
 import { breadcrumbSchema, faqPageSchema } from '@/lib/schema'
 import { JsonLd } from '@/components/JsonLd'
 import { Button } from '@/components/ui/Button'
+import { FramedImage } from '@/components/ui/FramedImage'
 import { Reveal } from '@/components/Reveal'
 import { Breadcrumbs } from '@/components/sections/Breadcrumbs'
 import { HeroBg } from '@/components/sections/HeroBg'
@@ -41,6 +42,9 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
 
   const { meta, content } = service
   const gallery = SERVICE_GALLERY[meta.slug]
+  // First N photos illustrate the detail blocks; the rest fill the gallery below.
+  const blockImages = content.blocks.map((_, i) => gallery[i % gallery.length])
+  const galleryImages = gallery.slice(content.blocks.length)
   const crumbs = [
     { name: 'Services', path: '/services' },
     { name: meta.breadcrumb, path: `/services/${meta.slug}` },
@@ -76,7 +80,7 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
         </div>
       </section>
 
-      {/* DETAIL BLOCKS */}
+      {/* DETAIL BLOCKS — alternating image/text rows so photos and copy interleave */}
       <section className="section-pad bg-white">
         <div className="container-bpc">
           <Reveal className="max-w-3xl">
@@ -84,15 +88,42 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
               {content.sectionHeading}
             </h2>
           </Reveal>
-          <div className="mt-10 grid gap-8 sm:grid-cols-2">
-            {content.blocks.map((b, i) => (
-              <Reveal key={b.title} delay={(i % 2) * 80}>
-                <div className="flex h-full flex-col rounded-2xl border border-brand-grey/15 bg-brand-light p-6 md:p-8">
-                  <h3 className="text-xl font-semibold text-brand-dark">{b.title}</h3>
-                  <p className="mt-3 text-brand-grey">{b.body}</p>
+          <div className="mt-10 space-y-12 md:mt-14 md:space-y-16 lg:space-y-20">
+            {content.blocks.map((b, i) => {
+              const img = blockImages[i]
+              const flip = i % 2 === 1
+              return (
+                <div
+                  key={b.title}
+                  className="grid items-center gap-6 md:gap-8 lg:grid-cols-2 lg:gap-14"
+                >
+                  <Reveal
+                    direction={flip ? 'right' : 'left'}
+                    className={flip ? 'lg:order-2' : undefined}
+                  >
+                    <FramedImage
+                      src={img.src}
+                      alt={img.alt}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      frameClassName="relative aspect-[4/3] rounded-2xl"
+                    />
+                  </Reveal>
+                  <Reveal
+                    direction={flip ? 'left' : 'right'}
+                    delay={80}
+                    className={flip ? 'lg:order-1' : undefined}
+                  >
+                    <div className="rounded-2xl border border-brand-grey/15 bg-brand-light p-6 md:p-8">
+                      <h3 className="text-xl font-semibold text-brand-dark md:text-2xl">
+                        {b.title}
+                      </h3>
+                      <p className="mt-3 text-brand-grey">{b.body}</p>
+                    </div>
+                  </Reveal>
                 </div>
-              </Reveal>
-            ))}
+              )
+            })}
           </div>
         </div>
       </section>
@@ -111,7 +142,7 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
             </p>
           </Reveal>
           <Reveal delay={80} className="mt-10">
-            <ServiceGallery images={gallery} />
+            <ServiceGallery images={galleryImages} />
           </Reveal>
         </div>
       </section>
