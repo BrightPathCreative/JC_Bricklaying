@@ -1,34 +1,7 @@
-'use client'
-
-import { useEffect, useState } from 'react'
-
 import { GHL_FORM_HEIGHT } from '@/lib/ghl-form'
 
-type Props = {
-  iframeId: string
-}
-
 /** Placeholder shown until the deferred GHL iframe finishes loading. */
-export function QuoteFormSkeleton({ iframeId }: Props) {
-  const [loaded, setLoaded] = useState(false)
-
-  useEffect(() => {
-    const iframe = document.getElementById(iframeId)
-    if (!(iframe instanceof HTMLIFrameElement)) return
-
-    const markLoaded = () => setLoaded(true)
-
-    if (iframe.contentDocument?.readyState === 'complete') {
-      markLoaded()
-      return
-    }
-
-    iframe.addEventListener('load', markLoaded)
-    return () => iframe.removeEventListener('load', markLoaded)
-  }, [iframeId])
-
-  if (loaded) return null
-
+export function QuoteFormSkeleton() {
   return (
     <div
       className="absolute inset-0 z-10 flex flex-col gap-3 bg-white p-1"

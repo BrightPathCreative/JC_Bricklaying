@@ -30,6 +30,7 @@ const HERO_BULLETS = [
 export function QuoteForm({ priority = false }: Props) {
   const [expanded, setExpanded] = useState(false)
   const [src, setSrc] = useState<string | null>(null)
+  const [loaded, setLoaded] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
 
   const open = useCallback(() => {
@@ -121,10 +122,11 @@ export function QuoteForm({ priority = false }: Props) {
                 className="relative overflow-hidden rounded-lg bg-white"
                 style={{ height: GHL_FORM_HEIGHT }}
               >
-                <QuoteFormSkeleton iframeId={GHL_FORM_IFRAME_ID} />
+                {!loaded && <QuoteFormSkeleton />}
                 {src && (
                   <iframe
                     src={src}
+                    onLoad={() => setLoaded(true)}
                     style={{
                       width: '100%',
                       height: GHL_FORM_HEIGHT,
@@ -163,10 +165,11 @@ export function QuoteForm({ priority = false }: Props) {
         className="relative w-full overflow-hidden rounded-lg bg-white"
         style={{ height: GHL_FORM_HEIGHT }}
       >
-        <QuoteFormSkeleton iframeId={GHL_FORM_IFRAME_ID} />
+        {!loaded && <QuoteFormSkeleton />}
         {src && (
           <iframe
             src={src}
+            onLoad={() => setLoaded(true)}
             style={{ width: '100%', height: GHL_FORM_HEIGHT, border: 'none', borderRadius: '8px' }}
             id={GHL_FORM_IFRAME_ID}
             data-layout={"{'id':'INLINE'}"}
