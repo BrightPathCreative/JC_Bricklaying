@@ -9,7 +9,7 @@ import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
 import { StickyCallButton } from '@/components/layout/StickyCallButton'
 import { BackToTop } from '@/components/layout/BackToTop'
-import { CookieConsent } from '@/components/CookieConsent'
+import { GoogleAnalytics } from '@/components/GoogleAnalytics'
 
 const barlowCondensed = Barlow_Condensed({
   subsets: ['latin'],
@@ -56,7 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <StickyCallButton />
         <BackToTop />
-        <CookieConsent />
+        <GoogleAnalytics />
         <Analytics />
       </body>
     </html>

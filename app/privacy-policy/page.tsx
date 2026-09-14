@@ -74,8 +74,7 @@ export default function PrivacyPolicyPage() {
                   processes quote form submissions;
                 </li>
                 <li>
-                  Google Analytics, if you accept analytics cookies, to help us understand site
-                  usage; and
+                  Google Analytics, to help us understand site usage; and
                 </li>
                 <li>
                   Vercel Web Analytics, a privacy-focused, cookieless analytics service that helps
@@ -91,21 +90,17 @@ export default function PrivacyPolicyPage() {
             <div>
               <h2>Cookies and analytics</h2>
               <p>
-                Our website uses a cookie consent banner. Your choice is stored in your browser
-                (local storage) so we can remember whether you accepted or declined optional
-                analytics cookies.
-              </p>
-              <p className="mt-3">
-                If you accept, we may load Google Analytics 4 to understand how visitors use the
-                site. If you decline, Google Analytics will not load. Vercel Web Analytics runs
-                without cookies and does not require consent under typical Australian privacy
-                practice, but we disclose it here for transparency.
+                We may use Google Analytics 4 to understand how visitors use the site. Google
+                Analytics sets cookies in your browser to distinguish visitors and sessions; IP
+                addresses are anonymised. Vercel Web Analytics runs without cookies and does not
+                require consent under typical Australian privacy practice, but we disclose it here
+                for transparency.
               </p>
               <p className="mt-3">
                 The quote form is embedded from our CRM provider and may set its own cookies or
-                collect technical data needed to process your enquiry. You can disable cookies
-                through your browser settings. Declining analytics cookies will not affect your
-                ability to request a quote.
+                collect technical data needed to process your enquiry. You can disable or delete
+                cookies through your browser settings; doing so will not affect your ability to
+                request a quote.
               </p>
             </div>
 
