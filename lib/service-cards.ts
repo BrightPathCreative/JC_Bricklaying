@@ -4,7 +4,9 @@ import {
   Flame,
   Home as HomeIcon,
   Landmark,
+  Layers,
   Palette,
+  Warehouse,
   Wrench,
   type LucideIcon,
 } from 'lucide-react'
@@ -19,7 +21,7 @@ export interface ServiceCardData {
   description: string
 }
 
-/** Shared service cards — images, excerpts, and links used on the homepage and area pages. */
+/** Shared service cards — canonical order and names (brief section 4), used on the homepage and area pages. */
 export const SERVICE_CARDS: ServiceCardData[] = [
   {
     title: 'Outdoor Fireplaces & Pizza Ovens',
@@ -31,7 +33,16 @@ export const SERVICE_CARDS: ServiceCardData[] = [
       'A properly built outdoor fireplace or pizza oven is one of the best investments you can make in your backyard. JC Brick & Blocklaying builds both to last, with full supply and install, matched to your space.',
   },
   {
-    title: 'Block Retaining & Dividing Walls',
+    title: 'Blocklaying & Structural Blockwork',
+    href: '/services/blocklaying-blockwork',
+    Icon: Layers,
+    image: '/images/blockwork/besser-block-retaining-wall-sloping-site-melbourne.jpg',
+    imageAlt: 'Large besser block retaining wall on a sloping site, block retaining walls, Melbourne',
+    description:
+      "Blocklaying is half the name on the truck. Core-filled, steel-reinforced besser block walls built to the engineer's drawings: retaining walls, garage and basement walls, and structural walls across Melbourne. Full supply and install.",
+  },
+  {
+    title: 'Block Retaining Walls',
     href: '/services/block-retaining-walls',
     Icon: BrickWall,
     image: '/images/hero/service-block-retaining-walls.jpg',
@@ -40,7 +51,17 @@ export const SERVICE_CARDS: ServiceCardData[] = [
       'Big or small, every retaining and dividing wall is built to hold. Concrete core fill, steel reinforcement, and the kind of attention to detail that prevents problems down the track.',
   },
   {
-    title: 'Remedial Work & Crack Stitching',
+    title: 'Garage & Basement Blockwork',
+    href: '/services/garage-basement-blockwork',
+    Icon: Warehouse,
+    image: '/images/blockwork/basement-block-wall-core-filled-melbourne-01.jpg',
+    imageAlt:
+      'Basement block wall with open cores beside timber floor framing and waterproof membrane, basement blockwork, Melbourne',
+    description:
+      "Garage, basement and below-ground walls in core-filled, reinforced block. Built to the engineer's drawings and council requirements, with the waterproofing detail done right.",
+  },
+  {
+    title: 'Remedial Brickwork & Crack Stitching',
     href: '/services/remedial-brickwork',
     Icon: Wrench,
     image: '/images/hero/service-remedial-brickwork.jpg',

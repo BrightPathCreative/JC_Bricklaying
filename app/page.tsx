@@ -9,6 +9,7 @@ import {
 } from 'lucide-react'
 import { SITE } from '@/lib/constants'
 import { SERVICE_CARDS } from '@/lib/service-cards'
+import { HOME_HERO_IMAGE } from '@/lib/home-images'
 import { pageMetadata, PAGE_META } from '@/lib/metadata'
 import {
   reviewSchemas,
@@ -29,7 +30,6 @@ import { ProcessSection } from '@/components/sections/ProcessSection'
 import { TrustedOn } from '@/components/sections/TrustedOn'
 import { REVIEWS } from '@/lib/constants'
 
-const HERO_IMAGE = '/images/services/outdoor-fireplaces-pizza-ovens/02.jpg'
 
 const QuoteForm = dynamic(
   () => import('@/components/sections/QuoteForm').then((m) => m.QuoteForm),
@@ -87,12 +87,12 @@ const HOME_FAQS: FaqItem[] = [
 export default function HomePage() {
   return (
     <>
-      <HeroPreload src={HERO_IMAGE} />
+      <HeroPreload src={HOME_HERO_IMAGE.src} />
       <JsonLd data={[...reviewSchemas, faqPageSchema(HOME_FAQS)]} />
 
       {/* HERO */}
       <section className="grain-overlay relative isolate overflow-hidden bg-brand-dark">
-        <HeroBg src={HERO_IMAGE} priority flip />
+        <HeroBg src={HOME_HERO_IMAGE.src} alt={HOME_HERO_IMAGE.alt} priority />
         <div className="container-bpc relative grid items-center gap-10 py-16 md:py-20 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
           <div>
             <p

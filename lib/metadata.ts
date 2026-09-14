@@ -47,9 +47,9 @@ export function pageMetadata({
 /** Exact, approved per-page title + description strings (do not alter). */
 export const PAGE_META = {
   home: {
-    title: 'Bricklayer Melbourne | JC Brick & Blocklaying',
+    title: 'Bricklayer & Blocklayer Melbourne | JC Brick & Blocklaying',
     description:
-      "Award-winning bricklayer across Melbourne's east. Fireplaces, retaining walls & heritage restoration. 21 yrs exp. 5★ rated. Free quotes.",
+      "Bricklayer and blocklayer across Melbourne's east. Structural blockwork, retaining walls, fireplaces and heritage restoration. 21 yrs exp. Free quotes.",
     ogImage: '/images/og/home.jpg',
   },
   about: {
@@ -59,9 +59,9 @@ export const PAGE_META = {
     ogImage: '/images/og/about.jpg',
   },
   services: {
-    title: 'Bricklaying Services Melbourne | JC Brick & Blocklaying',
+    title: 'Bricklaying & Blocklaying Services Melbourne | JC Brick',
     description:
-      "Full range of masonry services across Melbourne's east — fireplaces, retaining walls, remedial work & mortar matching. Fully insured. Free quotes.",
+      'Full range of bricklaying and blocklaying services across Melbourne. Structural blockwork, retaining walls, fireplaces, heritage restoration. Free quotes.',
     ogImage: '/images/og/services.jpg',
   },
   'outdoor-fireplaces-pizza-ovens': {
@@ -70,11 +70,23 @@ export const PAGE_META = {
       "Custom outdoor fireplaces & pizza ovens across Melbourne's eastern suburbs. Full supply & install. 21 yrs exp. Fully insured. Free quotes.",
     ogImage: '/images/og/outdoor-fireplaces-pizza-ovens.jpg',
   },
+  'blocklaying-blockwork': {
+    title: 'Blocklayer Melbourne | Structural Blockwork & Besser Block',
+    description:
+      'Structural blocklaying across Melbourne. Core-filled and reinforced besser block, retaining walls, garage and basement walls. Fully insured. Free quotes.',
+    ogImage: '/images/og/blocklaying-blockwork.jpg',
+  },
   'block-retaining-walls': {
     title: 'Block Retaining Walls Melbourne | JC Brick & Blocklaying',
     description:
-      "Structural block retaining & dividing walls across Melbourne's east. Concrete core fill, steel reinforcement. Fully insured. Free quotes.",
+      'Structural block retaining and dividing walls across Melbourne. Concrete core fill, steel reinforcement, full supply and install. Fully insured.',
     ogImage: '/images/og/block-retaining-walls.jpg',
+  },
+  'garage-basement-blockwork': {
+    title: 'Garage & Basement Blockwork Melbourne | JC Brick',
+    description:
+      'Structural garage and basement blockwork across Melbourne. Core-filled, steel reinforced besser block built to engineering spec. Fully insured.',
+    ogImage: '/images/og/garage-basement-blockwork.jpg',
   },
   'remedial-brickwork': {
     title: 'Remedial Brickwork Melbourne | JC Brick & Blocklaying',

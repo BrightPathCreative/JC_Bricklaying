@@ -120,7 +120,7 @@ export function QuoteForm({ priority = false }: Props) {
               <div
                 id="quote-form-panel"
                 className="relative overflow-hidden rounded-lg bg-white"
-                style={{ height: GHL_FORM_HEIGHT }}
+                style={{ minHeight: GHL_FORM_HEIGHT }}
               >
                 {!loaded && <QuoteFormSkeleton />}
                 {src && (
@@ -163,7 +163,7 @@ export function QuoteForm({ priority = false }: Props) {
       <div
         ref={containerRef}
         className="relative w-full overflow-hidden rounded-lg bg-white"
-        style={{ height: GHL_FORM_HEIGHT }}
+        style={{ minHeight: GHL_FORM_HEIGHT }}
       >
         {!loaded && <QuoteFormSkeleton />}
         {src && (

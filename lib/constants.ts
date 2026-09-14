@@ -72,7 +72,9 @@ export const SUBURBS = [
 
 export type ServiceSlug =
   | 'outdoor-fireplaces-pizza-ovens'
+  | 'blocklaying-blockwork'
   | 'block-retaining-walls'
+  | 'garage-basement-blockwork'
   | 'remedial-brickwork'
   | 'custom-mortar-matching'
   | 'heritage-brickwork-restoration'
@@ -81,7 +83,7 @@ export type ServiceSlug =
 
 export interface ServiceMeta {
   slug: ServiceSlug
-  /** Full service page name */
+  /** Canonical service name. Used verbatim in the nav, footer, homepage, hub and schema. */
   name: string
   /** Short label used in the nav dropdown */
   navLabel: string
@@ -91,21 +93,38 @@ export interface ServiceMeta {
   imageFolder: string
 }
 
-/** Ordered list of all 7 service pages (Master Handover slug convention). */
+/**
+ * Canonical, ordered list of all 9 service pages (Blockwork Update brief, section 4).
+ * Names must match exactly wherever services are listed.
+ */
 export const SERVICES: ServiceMeta[] = [
   {
     slug: 'outdoor-fireplaces-pizza-ovens',
     name: 'Outdoor Fireplaces & Pizza Ovens',
-    navLabel: 'Outdoor Fireplaces',
+    navLabel: 'Outdoor Fireplaces & Pizza Ovens',
     breadcrumb: 'Outdoor Fireplaces',
     imageFolder: 'p04-fireplaces_pizza-ovens',
   },
   {
+    slug: 'blocklaying-blockwork',
+    name: 'Blocklaying & Structural Blockwork',
+    navLabel: 'Blocklaying & Structural Blockwork',
+    breadcrumb: 'Blocklaying & Structural Blockwork',
+    imageFolder: 'blockwork',
+  },
+  {
     slug: 'block-retaining-walls',
-    name: 'Block Retaining & Dividing Walls',
-    navLabel: 'Block Retaining & Dividing Walls',
+    name: 'Block Retaining Walls',
+    navLabel: 'Block Retaining Walls',
     breadcrumb: 'Block Retaining Walls',
-    imageFolder: 'p05-retaining-walls_retaining',
+    imageFolder: 'blockwork',
+  },
+  {
+    slug: 'garage-basement-blockwork',
+    name: 'Garage & Basement Blockwork',
+    navLabel: 'Garage & Basement Blockwork',
+    breadcrumb: 'Garage & Basement Blockwork',
+    imageFolder: 'blockwork',
   },
   {
     slug: 'remedial-brickwork',
@@ -177,10 +196,12 @@ export const REVIEWS = [
   },
 ] as const
 
-/** Lead capture form dropdown options (exact order from Developer Brief). */
+/** Lead capture form dropdown options (mirrors the CRM form; not rendered by this codebase). */
 export const ENQUIRY_OPTIONS = [
   'Outdoor Fireplace',
+  'Blocklaying or Structural Blockwork',
   'Retaining or Dividing Wall',
+  'Garage or Basement Blockwork',
   'Remedial Work & Crack Stitching',
   'Custom Mortar Matching',
   'Heritage Restoration',

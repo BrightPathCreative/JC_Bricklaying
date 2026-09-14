@@ -127,9 +127,9 @@ export default function AboutPage() {
                 Jamie&apos;s also worked on some notable projects over the years, including the
                 Margaret Court Arena players&apos; facility revamp, dividing wall work at Swinburne
                 University, and the elevator block lift shaft at Siena College in Camberwell. These
-                days he focuses on residential and boutique commercial projects across
-                Melbourne&apos;s east, where his custom mortar matching and remedial skills are in
-                highest demand.
+                days he focuses on residential and structural masonry projects across
+                Melbourne&apos;s east, where his blockwork, custom mortar matching and remedial
+                skills are in highest demand.
               </p>
             </div>
           </Reveal>

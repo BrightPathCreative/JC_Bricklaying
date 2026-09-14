@@ -1,12 +1,13 @@
 import type { Metadata } from 'next'
 import {
   BrickWall,
-  Building2,
   Fence,
   Flame,
   Landmark,
+  Layers,
   Home as HomeIcon,
   Palette,
+  Warehouse,
   Wrench,
 } from 'lucide-react'
 import { pageMetadata, PAGE_META } from '@/lib/metadata'
@@ -23,7 +24,7 @@ export const metadata: Metadata = pageMetadata({ ...PAGE_META.services, path: '/
 
 const crumbs = [{ name: 'Services', path: '/services' }]
 
-// Tiles render verbatim from the approved Services Hub copy.
+// Tiles follow the canonical service list and names (Blockwork Update brief, section 4).
 const TILES = [
   {
     title: 'Outdoor Fireplaces & Pizza Ovens',
@@ -35,13 +36,31 @@ const TILES = [
       "Custom outdoor fireplaces and pizza ovens built to suit your backyard. Full supply and install. Popular across the Yarra Valley and Melbourne's east.",
   },
   {
-    title: 'Block Retaining & Dividing Walls',
+    title: 'Blocklaying & Structural Blockwork',
+    href: '/services/blocklaying-blockwork',
+    Icon: Layers,
+    image: '/images/blockwork/structural-block-wall-steel-lintels-melbourne-01.jpg',
+    imageAlt: 'Structural block wall with steel lintels and scaffolding, structural blockwork, Melbourne',
+    description:
+      "Core-filled, steel-reinforced besser block walls built to the engineer's drawings. Structural walls, retaining walls, garage and basement walls across Melbourne. Full supply and install.",
+  },
+  {
+    title: 'Block Retaining Walls',
     href: '/services/block-retaining-walls',
     Icon: BrickWall,
     image: '/images/hero/service-block-retaining-walls.jpg',
     imageAlt: SERVICE_HERO['block-retaining-walls'].alt,
     description:
       "Structural retaining and dividing walls built with concrete core fill and steel reinforcement. Residential and builder projects across Melbourne's eastern suburbs.",
+  },
+  {
+    title: 'Garage & Basement Blockwork',
+    href: '/services/garage-basement-blockwork',
+    Icon: Warehouse,
+    image: '/images/blockwork/besser-block-garage-wall-melbourne-01.jpg',
+    imageAlt: 'Tall besser block garage wall corner under construction, garage blockwork, Melbourne',
+    description:
+      'Garage, basement and below-ground block walls, core-filled and reinforced, built to engineer and council spec with the waterproofing detail done right.',
   },
   {
     title: 'Remedial Brickwork & Crack Stitching',
@@ -81,23 +100,13 @@ const TILES = [
       'Custom brick feature walls inside and out, plus front fences from simple rendered block to full architectural brick frontages. Mortar matched to your existing home where needed.',
   },
   {
-    title: 'Extensions & Architectural Brickwork',
+    title: 'New Builds & Architectural Brickwork',
     href: '/services/new-builds-architectural-brickwork',
-    Icon: Building2,
+    Icon: HomeIcon,
     image: '/images/hero/service-new-builds-architectural-brickwork.jpg',
     imageAlt: SERVICE_HERO['new-builds-architectural-brickwork'].alt,
     description:
-      "Brick extensions and architectural masonry for residential properties. Jamie works directly with homeowners and architects across Melbourne's eastern suburbs.",
-  },
-  {
-    title: 'New House Brickwork',
-    href: '/services/new-builds-architectural-brickwork',
-    Icon: HomeIcon,
-    image: '/images/services/new-builds-architectural-brickwork/05.jpg',
-    imageAlt:
-      'finished face brickwork on a new build — jc brick and blocklaying melbourne eastern suburbs',
-    description:
-      "New house brickwork is also available, assessed project by project. If you're building and want a bricklayer who treats it like his own job, get in touch to discuss the details.",
+      "New house brickwork, brick extensions and architectural masonry for residential properties, assessed project by project. Jamie works directly with homeowners and architects across Melbourne's eastern suburbs.",
   },
 ]
 
@@ -114,11 +123,11 @@ export default function ServicesHubPage() {
           <Reveal className="max-w-3xl">
             <p className="eyebrow">Brick &amp; Block Services</p>
             <h1 className="mt-3 text-5xl font-bold leading-[0.95] tracking-[-0.02em] text-white md:text-6xl lg:text-7xl">
-              Bricklaying Services Melbourne: Eastern Suburbs
+              Bricklaying &amp; Blocklaying Services Melbourne: Eastern Suburbs
             </h1>
             <p className="mt-5 text-lg text-white/80">
-              JC Brick &amp; Blocklaying offers a focused range of masonry and bricklaying services
-              across Melbourne&apos;s eastern suburbs. Jamie at JC handles every job personally, from
+              JC Brick &amp; Blocklaying offers a focused range of bricklaying and structural
+              blocklaying services across Melbourne&apos;s eastern suburbs. Jamie at JC handles every job personally, from
               the first quote through to the final clean-up. Full supply and install. 21 years
               experience. Fully insured.
             </p>
@@ -131,7 +140,7 @@ export default function ServicesHubPage() {
         <div className="container-bpc">
           <Reveal>
             <h2 className="text-2xl font-semibold tracking-tight text-brand-dark md:text-3xl">
-              Our Bricklaying Services
+              Our Bricklaying &amp; Blocklaying Services
             </h2>
           </Reveal>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

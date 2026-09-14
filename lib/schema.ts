@@ -1,4 +1,4 @@
-import { SITE, SUBURBS, REVIEWS } from './constants'
+import { SITE, SUBURBS, REVIEWS, SERVICES, type ServiceSlug } from './constants'
 
 /** Canonical @id for the business entity — links Review/AggregateRating across JSON-LD blocks. */
 export const BUSINESS_SCHEMA_ID = `${SITE.url}/#business`
@@ -15,7 +15,7 @@ export const localBusinessSchema = {
   '@id': BUSINESS_SCHEMA_ID,
   name: SITE.name,
   description:
-    "Award-winning bricklayer and masonry specialist serving Melbourne's eastern suburbs. Outdoor fireplaces, retaining walls, remedial work, and custom mortar matching. 21 years experience. Fully insured.",
+    "Award-winning bricklayer and blocklayer serving Melbourne's eastern suburbs. Structural blockwork, retaining walls, outdoor fireplaces, remedial work, and custom mortar matching. 21 years experience. Fully insured.",
   url: SITE.url,
   telephone: '+61-485-043-175',
   email: SITE.email,
@@ -53,6 +53,15 @@ export const localBusinessSchema = {
     reviewCount: '15',
     bestRating: '5',
   },
+  /** Canonical service list — names must match the site nav, footer and hub exactly. */
+  makesOffer: SERVICES.map((s) => ({
+    '@type': 'Offer',
+    itemOffered: {
+      '@type': 'Service',
+      name: s.name,
+      url: `${SITE.url}/services/${s.slug}`,
+    },
+  })),
 }
 
 export const organizationSchema = {
@@ -123,5 +132,31 @@ export function faqPageSchema(faqs: FaqItem[]) {
         text: f.answer,
       },
     })),
+  }
+}
+
+export interface ServiceSchemaInput {
+  slug: ServiceSlug
+  name: string
+  description: string
+  /** Schema.org serviceType, e.g. "Structural blockwork". */
+  serviceType: string
+}
+
+/** Service — blockwork service pages. Provider links to the LocalBusiness entity via @id. */
+export function serviceSchema({ slug, name, description, serviceType }: ServiceSchemaInput) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${SITE.url}/services/${slug}#service`,
+    name,
+    serviceType,
+    description,
+    url: `${SITE.url}/services/${slug}`,
+    provider: { '@id': BUSINESS_SCHEMA_ID },
+    areaServed: [
+      { '@type': 'City', name: 'Melbourne' },
+      ...SUBURBS.map((name) => ({ '@type': 'Place', name })),
+    ],
   }
 }

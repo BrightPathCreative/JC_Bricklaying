@@ -6,9 +6,11 @@ import { Reveal } from '@/components/Reveal'
 interface CTASectionProps {
   heading: string
   body: string
+  /** Secondary button label; defaults to the site-wide click-to-call label. */
+  callLabel?: string
 }
 
-export function CTASection({ heading, body }: CTASectionProps) {
+export function CTASection({ heading, body, callLabel = SITE.callLabel }: CTASectionProps) {
   return (
     <section className="grain-overlay relative overflow-hidden bg-brand-dark">
       <div className="container-bpc section-pad relative">
@@ -19,7 +21,7 @@ export function CTASection({ heading, body }: CTASectionProps) {
             <Button href="/contact">Get My Free Quote</Button>
             <Button href={`tel:${SITE.phoneTel}`} variant="secondary">
               <Phone className="h-5 w-5" aria-hidden="true" />
-              {SITE.callLabel}
+              {callLabel}
             </Button>
           </div>
         </Reveal>

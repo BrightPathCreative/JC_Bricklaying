@@ -23,7 +23,9 @@ export function ServiceGallery({ images }: { images: GalleryItem[] }) {
 
   return (
     <>
-      <div className="columns-1 gap-4 sm:columns-2 lg:columns-3 [&>*]:mb-4">
+      <div
+        className={`columns-1 gap-4 sm:columns-2 [&>*]:mb-4 ${images.length >= 3 ? 'lg:columns-3' : ''}`}
+      >
         {images.map((img, i) => (
           <button
             key={img.src}
@@ -35,8 +37,8 @@ export function ServiceGallery({ images }: { images: GalleryItem[] }) {
             <FramedImage
               src={img.src}
               alt={img.alt}
-              width={1000}
-              height={1000}
+              width={img.width ?? 1000}
+              height={img.height ?? 1000}
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
               loading="lazy"
               frameClassName="rounded-xl"
@@ -50,8 +52,8 @@ export function ServiceGallery({ images }: { images: GalleryItem[] }) {
         open={current !== null}
         src={current?.src ?? ''}
         alt={current?.alt ?? ''}
-        width={1400}
-        height={1400}
+        width={current?.width ?? 1400}
+        height={current?.height ?? 1400}
         index={lightbox ?? 0}
         total={images.length}
         onClose={close}

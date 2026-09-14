@@ -65,6 +65,77 @@ export const GALLERY: GalleryImage[] = [
     width: 1050,
     height: 1400,
   },
+  // Blockwork (Blockwork Update brief, section 9.6). Filenames and alt text are final.
+  {
+    src: '/images/blockwork/besser-block-wall-finish-detail-melbourne.jpg',
+    alt: 'Close detail of a finished besser block wall face and mortar joints, blockwork, Melbourne',
+    category: 'Retaining & Block Walls',
+    width: 1050,
+    height: 1400,
+  },
+  {
+    src: '/images/blockwork/blocklayer-wet-cutting-besser-block-melbourne.jpg',
+    alt: 'Blocklayer wet-cutting a besser block on site, blocklaying, Melbourne',
+    category: 'Retaining & Block Walls',
+    width: 1050,
+    height: 1400,
+  },
+  {
+    src: '/images/blockwork/blocklayer-cutting-block-angle-grinder-melbourne.jpg',
+    alt: 'Blocklayer cutting a block with an angle grinder, blocklaying, Melbourne',
+    category: 'Retaining & Block Walls',
+    width: 899,
+    height: 895,
+  },
+  {
+    src: '/images/blockwork/block-front-boundary-wall-melbourne.jpg',
+    alt: 'Blocklayer working on a block front boundary wall on a residential street, blocklaying, Melbourne',
+    category: 'Retaining & Block Walls',
+    width: 1206,
+    height: 904,
+  },
+  {
+    src: '/images/blockwork/blocklayer-laying-besser-block-wall-melbourne-02.jpg',
+    alt: 'Blocklayer laying besser blocks on a tall wall with blocks stacked on trestles, blocklaying, Melbourne',
+    category: 'Retaining & Block Walls',
+    width: 1206,
+    height: 904,
+  },
+  {
+    src: '/images/blockwork/blocklaying-crew-on-site-melbourne.jpg',
+    alt: 'JC Brick & Blocklaying crew working on a block wall in a backyard, blocklaying, Melbourne',
+    category: 'Retaining & Block Walls',
+    width: 889,
+    height: 1185,
+  },
+  {
+    src: '/images/blockwork/block-front-fence-piers-melbourne.jpg',
+    alt: 'Block front fence piers under construction outside two new homes, dividing walls, Melbourne',
+    category: 'Retaining & Block Walls',
+    width: 966,
+    height: 1288,
+  },
+  {
+    src: '/images/blockwork/block-retaining-wall-pavilion-croydon-north.jpg',
+    alt: 'Blocklayer levelling a block retaining wall at a sports pavilion, block retaining walls, Croydon North',
+    category: 'Retaining & Block Walls',
+    width: 889,
+    height: 1185,
+  },
+  {
+    src: '/images/blockwork/blocklayer-block-retaining-wall-melbourne-02.jpg',
+    alt: 'Blocklayer beside a block retaining wall holding back an earth bank, block retaining walls, Melbourne',
+    category: 'Retaining & Block Walls',
+    width: 966,
+    height: 1288,
+  },
+  {
+    src: '/images/blockwork/block-retaining-wall-new-build-melbourne-03.jpg',
+    alt: 'Block retaining wall beside a new timber-framed build with blocks stacked ready, blockwork, Melbourne',
+    category: 'Retaining & Block Walls',
+    width: 966,
+    height: 1288,
+  },
 
   // Feature Walls & Fences
   {

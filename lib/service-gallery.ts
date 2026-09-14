@@ -3,6 +3,9 @@ import type { ServiceSlug } from './constants'
 export interface GalleryItem {
   src: string
   alt: string
+  /** Intrinsic size; set for the blockwork photos so the grid reserves the right space. */
+  width?: number
+  height?: number
 }
 
 /**
@@ -11,7 +14,10 @@ export interface GalleryItem {
  * Alt text rotates through descriptive, SEO-friendly phrases (subject +
  * descriptor) and is suffixed with the brand + service area for relevance.
  */
-const GALLERY_META: Record<ServiceSlug, { count: number; phrases: string[] }> = {
+type BlockworkSlug = 'blocklaying-blockwork' | 'block-retaining-walls' | 'garage-basement-blockwork'
+type LegacySlug = Exclude<ServiceSlug, BlockworkSlug>
+
+const GALLERY_META: Record<LegacySlug, { count: number; phrases: string[] }> = {
   'outdoor-fireplaces-pizza-ovens': {
     count: 20,
     phrases: [
@@ -22,18 +28,6 @@ const GALLERY_META: Record<ServiceSlug, { count: number; phrases: string[] }> = 
       'freestanding brick pizza oven feature',
       'outdoor fireplace and chimney detail',
       'brick fireplace surround and hearth finish',
-    ],
-  },
-  'block-retaining-walls': {
-    count: 20,
-    phrases: [
-      'core-filled block retaining wall on a sloping site',
-      'steel-reinforced concrete block dividing wall',
-      'rendered block retaining wall along a driveway',
-      'structural block wall with capping',
-      'terraced block retaining wall in a garden',
-      'besser block boundary wall under construction',
-      'finished block retaining wall and drainage',
     ],
   },
   'remedial-brickwork': {
@@ -100,7 +94,7 @@ const GALLERY_META: Record<ServiceSlug, { count: number; phrases: string[] }> = 
 
 const SUFFIX = 'JC Brick & Blocklaying — bricklayer Melbourne eastern suburbs'
 
-function build(slug: ServiceSlug): GalleryItem[] {
+function build(slug: LegacySlug): GalleryItem[] {
   const { count, phrases } = GALLERY_META[slug]
   return Array.from({ length: count }, (_, i) => {
     const num = String(i + 1).padStart(2, '0')
@@ -112,9 +106,167 @@ function build(slug: ServiceSlug): GalleryItem[] {
   })
 }
 
+/**
+ * Blockwork pages (Blockwork Update brief, section 9). Filenames and alt text are
+ * final and verbatim. The first N items illustrate the page's N detail blocks, in
+ * order; the remainder fill the project gallery. Each photo appears once per page.
+ */
+const BLOCKWORK_GALLERY: Record<BlockworkSlug, GalleryItem[]> = {
+  'blocklaying-blockwork': [
+    {
+      src: '/images/blockwork/core-filled-block-wall-steel-reinforcement-melbourne-01.jpg',
+      alt: 'Core-filled block wall with vertical steel reinforcement and ag drain, reinforced blockwork, Melbourne',
+      width: 752,
+      height: 1003,
+    },
+    {
+      src: '/images/blockwork/blocklayer-laying-besser-block-wall-melbourne-01.jpg',
+      alt: 'Blocklayer laying a besser block wall with open cores along the top course, blocklaying, Melbourne',
+      width: 966,
+      height: 1288,
+    },
+    {
+      src: '/images/blockwork/structural-block-wall-steel-lintels-melbourne-01.jpg',
+      alt: 'Structural block wall with steel lintels and scaffolding, structural blockwork, Melbourne',
+      width: 1050,
+      height: 1400,
+    },
+    {
+      src: '/images/blockwork/blocklaying-crew-structural-block-build-melbourne.jpg',
+      alt: 'JC Brick & Blocklaying crew at a large structural block build, blocklaying, Melbourne',
+      width: 1206,
+      height: 904,
+    },
+    {
+      src: '/images/blockwork/structural-blockwork-multi-storey-build-melbourne.jpg',
+      alt: 'Block walls and concrete beams on a multi-storey build with scaffolding, structural blockwork, Melbourne',
+      width: 966,
+      height: 1288,
+    },
+    {
+      src: '/images/blockwork/block-core-steel-reinforcement-close-up-melbourne.jpg',
+      alt: 'Vertical steel reinforcement in block cores with stringline, core-filled blockwork, Melbourne',
+      width: 1050,
+      height: 1400,
+    },
+    {
+      src: '/images/blockwork/besser-block-wall-under-construction-melbourne-01.jpg',
+      alt: 'Blocklayer laying besser blocks on a tall wall from trestle planks, blocklaying, Melbourne',
+      width: 1206,
+      height: 904,
+    },
+    {
+      src: '/images/blockwork/blocklaying-crew-levelling-block-wall-melbourne.jpg',
+      alt: 'Blocklayers levelling a block wall course on site, blocklaying, Melbourne',
+      width: 889,
+      height: 1185,
+    },
+    {
+      src: '/images/blockwork/blocklayer-finishing-block-wall-scaffold-melbourne.jpg',
+      alt: 'Blocklayer finishing a block wall from scaffolding, blocklaying, Melbourne',
+      width: 1050,
+      height: 1400,
+    },
+    {
+      src: '/images/blockwork/structural-blockwork-steel-starter-bars-melbourne-02.jpg',
+      alt: 'Block walls with vertical steel starter bars and formwork, reinforced blockwork, Melbourne',
+      width: 1200,
+      height: 1180,
+    },
+  ],
+  'block-retaining-walls': [
+    {
+      src: '/images/blockwork/core-filled-block-retaining-wall-steel-melbourne-01.jpg',
+      alt: 'Block retaining wall base courses with steel starter bars and drainage gravel, core-filled retaining wall, Melbourne',
+      width: 752,
+      height: 1003,
+    },
+    {
+      src: '/images/blockwork/block-retaining-wall-drainage-gravel-melbourne.jpg',
+      alt: 'Block retaining wall with open cores and drainage gravel on a garden bank, block retaining walls, Melbourne',
+      width: 752,
+      height: 1003,
+    },
+    {
+      src: '/images/blockwork/block-retaining-wall-under-construction-melbourne-01.jpg',
+      alt: 'Long block retaining wall under construction against a clay cut, block retaining walls, Melbourne',
+      width: 966,
+      height: 1288,
+    },
+    {
+      src: '/images/blockwork/block-retaining-wall-cut-batter-melbourne-02.jpg',
+      alt: 'Block retaining wall built against a cut batter with timber shoring and drainage, block retaining walls, Melbourne',
+      width: 1050,
+      height: 1400,
+    },
+    {
+      src: '/images/blockwork/tiered-block-retaining-wall-backyard-melbourne.jpg',
+      alt: 'Tiered block retaining wall in a backyard, block retaining walls, Melbourne',
+      width: 818,
+      height: 1090,
+    },
+    {
+      src: '/images/blockwork/finished-block-retaining-wall-melbourne-01.jpg',
+      alt: 'Long finished block retaining wall against an excavated batter, block retaining walls, Melbourne',
+      width: 1200,
+      height: 1040,
+    },
+    {
+      src: '/images/blockwork/stepped-block-retaining-wall-corner-melbourne.jpg',
+      alt: 'Stepped block retaining wall corner with drainage and membrane, block retaining walls, Melbourne',
+      width: 1050,
+      height: 1400,
+    },
+    {
+      src: '/images/blockwork/finished-block-retaining-wall-garden-steps-melbourne.jpg',
+      alt: 'Finished block retaining wall alongside concrete garden steps, block retaining walls, Melbourne',
+      width: 966,
+      height: 1288,
+    },
+  ],
+  'garage-basement-blockwork': [
+    {
+      src: '/images/blockwork/besser-block-garage-wall-melbourne-01.jpg',
+      alt: 'Tall besser block garage wall corner under construction, garage blockwork, Melbourne',
+      width: 1050,
+      height: 1400,
+    },
+    {
+      src: '/images/blockwork/basement-block-wall-core-filled-melbourne-01.jpg',
+      alt: 'Basement block wall with open cores beside timber floor framing and waterproof membrane, basement blockwork, Melbourne',
+      width: 818,
+      height: 1090,
+    },
+    {
+      src: '/images/blockwork/besser-block-wall-open-cores-garage-melbourne.jpg',
+      alt: 'Besser blocks with open cores on top of a garage wall at scaffold level, garage blockwork, Melbourne',
+      width: 966,
+      height: 1288,
+    },
+    {
+      src: '/images/blockwork/block-garage-wall-pier-melbourne.jpg',
+      alt: 'Block garage wall with integrated pier, garage blockwork, Melbourne',
+      width: 1050,
+      height: 1400,
+    },
+    {
+      src: '/images/blockwork/garage-block-wall-under-construction-melbourne-01.jpg',
+      alt: 'Elevated view along a garage block wall under construction, garage blockwork, Melbourne',
+      width: 966,
+      height: 1288,
+    },
+    {
+      src: '/images/blockwork/garage-block-wall-base-courses-melbourne-02.jpg',
+      alt: 'Base courses of a garage block wall along a boundary with blocks stacked ready, garage blockwork, Melbourne',
+      width: 889,
+      height: 1185,
+    },
+  ],
+}
+
 export const SERVICE_GALLERY: Record<ServiceSlug, GalleryItem[]> = {
   'outdoor-fireplaces-pizza-ovens': build('outdoor-fireplaces-pizza-ovens'),
-  'block-retaining-walls': build('block-retaining-walls'),
+  ...BLOCKWORK_GALLERY,
   'remedial-brickwork': build('remedial-brickwork'),
   'custom-mortar-matching': build('custom-mortar-matching'),
   'heritage-brickwork-restoration': build('heritage-brickwork-restoration'),

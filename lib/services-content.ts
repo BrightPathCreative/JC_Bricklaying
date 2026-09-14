@@ -11,36 +11,50 @@ export interface ServiceHero {
   alt: string
 }
 
-/** Hero photography per service page. Alt text follows the SEO alt-text formula. */
+/** Hero photography per service page (full-bleed background). Alt text follows the SEO alt-text formula. */
 export const SERVICE_HERO: Record<ServiceSlug, ServiceHero> = {
   'outdoor-fireplaces-pizza-ovens': {
-    src: '/images/services/outdoor-fireplaces-pizza-ovens.jpg',
+    src: '/images/hero/service-outdoor-fireplaces-pizza-ovens.jpg',
     alt: 'outdoor brick fireplace melbourne — custom built freestanding fireplace eastern suburbs',
   },
+  'blocklaying-blockwork': {
+    src: '/images/blockwork/structural-blockwork-scaffold-block-wall-melbourne-02.jpg',
+    alt: 'Blocklayer on scaffolding building a large structural block wall, structural blockwork, Melbourne',
+  },
   'block-retaining-walls': {
-    src: '/images/services/block-retaining-walls.jpg',
-    alt: 'block retaining wall melbourne — concrete core fill steel reinforced wall eastern suburbs',
+    src: '/images/hero/service-block-retaining-walls.jpg',
+    alt: 'block retaining wall melbourne, concrete core fill steel reinforced wall eastern suburbs',
+  },
+  'garage-basement-blockwork': {
+    src: '/images/blockwork/blocklaying-crew-garage-block-wall-melbourne.jpg',
+    alt: 'Blocklayers building a block wall at the rear of a house, garage and extension blockwork, Melbourne',
   },
   'remedial-brickwork': {
-    src: '/images/services/remedial-brickwork.jpg',
+    src: '/images/hero/service-remedial-brickwork.jpg',
     alt: 'crack stitching melbourne — helical bar remedial brickwork eastern suburbs',
   },
   'custom-mortar-matching': {
-    src: '/images/services/custom-mortar-matching.jpg',
+    src: '/images/hero/service-custom-mortar-matching.jpg',
     alt: 'custom mortar matching melbourne — colour matched brick mortar joints eastern suburbs',
   },
   'heritage-brickwork-restoration': {
-    src: '/images/services/heritage-brickwork-restoration.jpg',
+    src: '/images/hero/service-heritage-brickwork-restoration.jpg',
     alt: 'heritage brickwork restoration melbourne — period home facade jc brick and blocklaying',
   },
   'feature-walls-front-fences': {
-    src: '/images/services/feature-walls-front-fences.jpg',
+    src: '/images/hero/service-feature-walls-front-fences.jpg',
     alt: 'feature wall and front fence melbourne — sandstone garden wall jc brick and blocklaying',
   },
   'new-builds-architectural-brickwork': {
-    src: '/images/services/new-builds-architectural-brickwork.jpg',
+    src: '/images/hero/service-new-builds-architectural-brickwork.jpg',
     alt: 'architectural brickwork melbourne — new build cream brick facade eastern suburbs',
   },
+}
+
+export interface ServiceLink {
+  slug: ServiceSlug
+  /** Short blurb shown beside the link. */
+  blurb: string
 }
 
 export interface ServiceContent {
@@ -49,15 +63,34 @@ export interface ServiceContent {
   h1: string
   /** Lead intro paragraph. */
   intro: string
+  /** Further intro paragraphs, rendered as an opening body section under the hero. */
+  introParagraphs?: string[]
   /** Heading for the detail section. */
   sectionHeading: string
   /** Sub-section blocks (title + body). */
   blocks: ServiceBlock[]
   /** Service areas paragraph. */
   serviceAreas: string
+  /** Blockwork pages only: show the "Where Jamie Works" framing block (brief section 7). */
+  whereJamieWorks?: boolean
+  /** Hub page: child pages signposted in-body. */
+  children?: ServiceLink[]
+  /** Spoke page: parent pillar linked in-body. */
+  parent?: ServiceLink
   /** FAQs (verbatim) — drive both the on-page accordion and FAQPage schema. */
   faqs: FaqItem[]
+  /** Service schema (blockwork pages). Omit to skip the Service JSON-LD block. */
+  schema?: {
+    serviceType: string
+    description: string
+  }
 }
+
+/** Service area framing copy for the three blockwork pages only (brief section 7, verbatim). */
+export const WHERE_JAMIE_WORKS = {
+  heading: 'Where Jamie Works',
+  body: "Based in Croydon and working right across Melbourne's eastern suburbs. For larger structural blockwork projects, JC Brick & Blocklaying travels further afield across greater Melbourne. If you're outside the eastern suburbs and have a sizeable blockwork job, get in touch and Jamie will let you know if he can help.",
+} as const
 
 export const SERVICE_CONTENT: Record<ServiceSlug, ServiceContent> = {
   'outdoor-fireplaces-pizza-ovens': {
@@ -122,32 +155,128 @@ export const SERVICE_CONTENT: Record<ServiceSlug, ServiceContent> = {
     ],
   },
 
+  'blocklaying-blockwork': {
+    slug: 'blocklaying-blockwork',
+    h1: 'Blocklaying & Structural Blockwork Melbourne',
+    intro:
+      "Blocklaying is half the name on the truck, and it's half of what Jamie at JC does. JC Brick & Blocklaying builds structural blockwork across Melbourne: core-filled and steel-reinforced besser block walls, retaining walls, garage and basement walls, and structural walls built to an engineer's drawings. Full supply and install on every job.",
+    introParagraphs: [
+      "Structural blockwork is a different job from laying face brick. The walls are holding something back, holding something up, or both. That means the steel has to be in the right place, the cores have to be filled properly, the footings have to be right, and the whole thing has to match what the engineer has drawn. Jamie has been laying block for 21 years, on everything from a single-course garden wall to multi-storey structural walls, and he builds every one of them the same way: to spec, with no shortcuts on the structural work.",
+      "Most of the blockwork Jamie takes on is residential. Retaining walls on sloping blocks, basement walls under new homes, garage and boundary walls, and dividing walls between units. If you're a homeowner with a set of engineering drawings and a block wall that needs building properly, or you've been told your project needs a blocklayer rather than a bricklayer, this is the page for you.",
+    ],
+    sectionHeading: 'Structural Blockwork Done Properly: What Jamie Builds',
+    blocks: [
+      {
+        title: 'Core-Filled and Reinforced Blockwork',
+        body: "The strength of a structural block wall comes from what's inside it. Jamie sets vertical steel starter bars into the footing, threads reinforcement through the block cores as the wall goes up, and fills the cores with concrete once the courses are laid. Horizontal steel goes in where the engineer calls for it. The result is a solid, reinforced concrete wall inside a block skin, which is what a retaining wall, basement wall or load-bearing wall needs to do its job for decades.",
+      },
+      {
+        title: 'Besser Block Construction',
+        body: 'Besser block (concrete masonry block) is the standard material for structural walls in Melbourne. Jamie works with the full range: standard grey block for retaining and structural walls, split-face and coloured block where the wall will be seen, and the right block sizes and core configurations for the engineering. He sets out every wall with a stringline and level so the courses run true, the cores line up for the steel, and the finished wall is straight, plumb and ready to render, paint or leave as face block.',
+      },
+      {
+        title: "Structural Walls Built to Engineering Spec",
+        body: "Structural blockwork almost always comes with an engineer's drawing, and Jamie builds to it. Bar sizes, bar spacing, core fill strength, wall height, footing dimensions and drainage details are all followed exactly as drawn. If something on site doesn't match the drawing, Jamie raises it before he lays a block, not after. That's how the wall passes inspection and how you avoid expensive rework down the track.",
+      },
+      {
+        title: 'Full Supply and Install',
+        body: "Jamie sources everything for the job: block, steel, concrete for the core fill, drainage aggregate and ag pipe, and any lintels or capping. You get one quote covering materials and labour, and one tradie managing the whole build from the first course to the final clean-up. No coordinating separate suppliers, no surprises on the invoice.",
+      },
+    ],
+    serviceAreas:
+      "Jamie builds structural blockwork throughout Croydon, Ringwood, Mooroolbark, Lilydale, Bayswater, Wantirna, Knox, Doncaster, Blackburn, Mitcham, and surrounding eastern suburbs.",
+    whereJamieWorks: true,
+    schema: {
+      serviceType: 'Structural blockwork and blocklaying',
+      description:
+        'Structural blocklaying across Melbourne: core-filled and steel-reinforced besser block walls, retaining walls, garage and basement walls, and structural walls built to engineering specification. Full supply and install. Fully insured.',
+    },
+    children: [
+      {
+        slug: 'block-retaining-walls',
+        blurb:
+          'Core-filled, steel-reinforced block retaining walls for sloping sites, cut batters and garden terraces. Built with proper drainage so they hold for the long term.',
+      },
+      {
+        slug: 'garage-basement-blockwork',
+        blurb:
+          "Block walls for garages, basements and below-ground rooms. Built to the engineer's drawings and council requirements, with waterproofing details done right.",
+      },
+    ],
+    faqs: [
+      {
+        question: "What's the difference between a bricklayer and a blocklayer?",
+        answer:
+          'A bricklayer lays clay bricks, usually as a veneer or feature finish. A blocklayer lays concrete masonry blocks (besser blocks) to build structural walls, which are then reinforced with steel and filled with concrete. Many bricklayers do not take on structural blockwork because it involves engineering drawings, steel placement and core filling. Jamie at JC Brick & Blocklaying does both, and has been laying structural block across Melbourne for 21 years.',
+      },
+      {
+        question: 'Does JC Brick & Blocklaying build structural blockwork in Melbourne?',
+        answer:
+          "Yes. Structural blockwork is one of JC Brick & Blocklaying's core services. Jamie builds core-filled and steel-reinforced besser block walls, retaining walls, garage and basement walls, and structural walls to engineering specification across Melbourne's eastern suburbs, and travels further across greater Melbourne for larger blockwork projects.",
+      },
+      {
+        question: 'What is core-filled blockwork?',
+        answer:
+          'Core-filled blockwork is a block wall where the hollow cores of the blocks are filled with concrete, usually around vertical and horizontal steel reinforcement. This turns the block wall into a reinforced concrete structure. It is the standard method for retaining walls, basement walls and any block wall that carries a structural load, and it is how Jamie builds every structural wall.',
+      },
+      {
+        question: 'Do I need engineering drawings for a block wall?',
+        answer:
+          'For most structural block walls, yes. Retaining walls over a certain height, basement walls and load-bearing walls generally need an engineer to specify the steel, footings and core fill, and your council may require a permit. If you already have drawings, Jamie will build to them. If you do not, he can point you in the right direction before quoting so the wall is designed properly from the start.',
+      },
+      {
+        question: 'Is JC Brick & Blocklaying insured for structural blockwork?',
+        answer:
+          'Yes. JC Brick & Blocklaying is fully insured on every project, including structural blockwork, retaining walls, and garage and basement blockwork. Insurance details are available on request before any work begins.',
+      },
+    ],
+  },
+
   'block-retaining-walls': {
     slug: 'block-retaining-walls',
     h1: 'Block Retaining Walls Melbourne: Full Supply & Install',
     intro:
       "JC Brick & Blocklaying builds block retaining and dividing walls across Melbourne's eastern suburbs. These are structural builds. Jamie does them properly, with concrete core fill, steel reinforcement, and full supply and install. No cutting corners, no shortcuts on the structural work.",
+    introParagraphs: [
+      "A retaining wall is holding back tonnes of earth, and often water with it. If the footing is undersized, the steel is missing, the cores aren't filled or the drainage is an afterthought, the wall will lean, crack or fail. Jamie has seen plenty of them. Every retaining wall he builds starts with a proper footing, vertical steel starter bars set into it, reinforcement through the block cores, concrete core fill, and drainage behind the wall so water never builds up against it.",
+      "Most of Jamie's retaining wall work is on residential blocks across Melbourne's east: sloping backyards in Croydon and Ringwood, cut batters on new builds in Mooroolbark and Lilydale, and terraced gardens in Doncaster and Balwyn. He also builds block dividing walls between units and along boundaries. Whatever the site, the method is the same. Build it to the engineer's drawings, build it to hold, and finish it clean.",
+    ],
     sectionHeading: 'Retaining Walls Built to Hold: Melbourne Eastern Suburbs',
     blocks: [
       {
         title: 'Structural Retaining Walls',
-        body: 'Full-height structural block retaining walls with concrete core fill and steel reinforcement. Built to last and compliant with Australian standards.',
+        body: "Full-height structural block retaining walls with concrete core fill and steel reinforcement. Built to last and compliant with Australian standards. Jamie sets the steel starter bars into the footing at the spacing the engineer has specified, runs the vertical bars up through the block cores, adds horizontal reinforcement where it's called for, and core fills the wall with concrete once the courses are laid. On sloping sites he steps the wall with the ground so the footing stays at the right depth the whole way along.",
+      },
+      {
+        title: 'Drainage Done Right',
+        body: "Drainage is what separates a retaining wall that lasts from one that fails. Behind every wall Jamie builds there is an ag drain at the base, drainage gravel backfilled against the wall, and a waterproof membrane on the earth side so moisture doesn't wick through the block. Weep holes are placed where they're needed. Water gets out, pressure never builds up, and the wall stays put through a wet Melbourne winter.",
       },
       {
         title: 'Dividing Walls',
-        body: 'Block dividing walls for residential and commercial properties. Clean finish, solid construction, full supply and install.',
+        body: 'Block dividing walls for residential and commercial properties. Clean finish, solid construction, full supply and install. Jamie builds dividing walls along boundaries and between units, set out straight off a stringline and finished ready to render, paint or leave as face block.',
       },
       {
         title: 'Fire-Rated Walls',
-        body: 'Fire-rated block wall construction for properties where required by council or building regulations. Jamie builds to spec and ensures compliance.',
+        body: 'Fire-rated block wall construction for properties where required by council or building regulations. Jamie builds to spec and ensures compliance, so the wall passes inspection the first time.',
       },
       {
         title: 'Full Supply and Install',
-        body: 'Jamie sources all block, steel, and concrete for every retaining wall job. You get one clear quote and one tradie managing everything from materials to completion.',
+        body: 'Jamie sources all block, steel, and concrete for every retaining wall job, plus the drainage aggregate, ag pipe, membrane and capping. You get one clear quote and one tradie managing everything from materials to completion. If you want the wall rendered, painted or capped to match the rest of the garden, that can be quoted at the same time.',
       },
     ],
     serviceAreas:
       'JC Brick & Blocklaying builds retaining and dividing walls in Croydon, Ringwood, Bayswater, Wantirna, Knox, Boronia, Ferntree Gully, Scoresby, Kilsyth, Warranwood, and surrounding eastern suburbs.',
+    whereJamieWorks: true,
+    schema: {
+      serviceType: 'Block retaining walls',
+      description:
+        'Structural block retaining and dividing walls across Melbourne. Concrete core fill, steel reinforcement, drainage and waterproofing, full supply and install. Fully insured.',
+    },
+    parent: {
+      slug: 'blocklaying-blockwork',
+      blurb:
+        'Block retaining walls are one part of the structural blockwork Jamie builds. See the full range of core-filled and reinforced blocklaying, including garage and basement walls.',
+    },
     faqs: [
       {
         question: 'Does JC Brick & Blocklaying build structural retaining walls in Melbourne?',
@@ -170,9 +299,84 @@ export const SERVICE_CONTENT: Record<ServiceSlug, ServiceContent> = {
           "Yes. JC Brick & Blocklaying works with residential builders and developers on block retaining wall and dividing wall projects across Melbourne's eastern suburbs. Jamie is reliable, communicates well, and delivers structural work to the standard that builders need.",
       },
       {
+        question: 'Do I need a permit for a block retaining wall in Melbourne?',
+        answer:
+          'It depends on the height of the wall and how close it is to a boundary or building. In most Victorian councils a retaining wall over one metre high, or one that supports a structure or a driveway, needs a building permit and engineering. Jamie will tell you upfront whether your wall is likely to need a permit and can build to the engineering drawings once they are in place.',
+      },
+      {
         question: 'Is JC Brick & Blocklaying insured for retaining wall work?',
         answer:
           'Yes. JC Brick & Blocklaying is fully insured on all retaining wall and dividing wall projects.',
+      },
+    ],
+  },
+
+  'garage-basement-blockwork': {
+    slug: 'garage-basement-blockwork',
+    h1: 'Garage & Basement Blockwork Melbourne',
+    intro:
+      "Garages, basements and below-ground rooms need walls that carry load and keep water out. JC Brick & Blocklaying builds them in core-filled, steel-reinforced besser block across Melbourne, to the engineer's drawings and the council's requirements, with full supply and install.",
+    introParagraphs: [
+      "More Melbourne homes are being built with basements, undercroft garages and split-level lower floors, especially on sloping blocks in the east where the land falls away from the street. Those lower walls are doing two jobs at once: they hold back the earth on the outside and carry the house on top. That's structural blockwork, and it's exactly what Jamie has been building for 21 years.",
+      "Jamie works directly with homeowners and their engineers on garage and basement blockwork. He reads the drawings, sets out the steel, lays the block, core fills the walls and coordinates with your waterproofer and slab contractor so each stage happens in the right order. If you're building a new home with a basement, adding a garage under an extension, or replacing a failed brick or timber lower wall with block, get in touch.",
+    ],
+    sectionHeading: "Garage and Basement Walls Built to the Engineer's Drawings",
+    blocks: [
+      {
+        title: 'Garage Walls',
+        body: "Block garage walls, whether freestanding, attached to the house, or built along a boundary. Jamie builds them plumb and square off a proper footing, with steel and core fill where the engineer calls for it, and integrated piers where the wall needs extra stiffness or has to carry a roof beam. The finished wall is ready for the roof framing, render or paint, and built to take the knocks a garage gets.",
+      },
+      {
+        title: 'Basement and Retaining Walls Below Ground',
+        body: "Basement walls are retaining walls with a house sitting on them. Jamie builds them from the footing up in reinforced, core-filled block, with the waterproof membrane and drainage detail on the earth side done exactly as the engineer and waterproofer specify. He sets out the wall so the timber or steel floor framing above lands where it should, and leaves clean, straight block for the internal finish.",
+      },
+      {
+        title: 'Core Fill and Steel Reinforcement',
+        body: "Every garage and basement wall Jamie builds is core-filled and reinforced. Vertical starter bars are set into the footing, steel is threaded through the cores as the wall goes up, horizontal bars go in at the courses the drawings call for, and the cores are filled with concrete at the specified strength. That's what turns a stack of blocks into a structural wall that can hold back earth and carry a floor.",
+      },
+      {
+        title: 'Built to Engineer and Council Spec',
+        body: "Below-ground and load-bearing walls need engineering, and usually a building permit. Jamie builds to the drawings exactly: bar sizes, spacing, core fill strength, wall thickness and footing dimensions. He's used to working alongside building surveyors and inspectors, and he keeps the site tidy and the work visible so inspections go smoothly.",
+      },
+    ],
+    serviceAreas:
+      "Jamie builds garage and basement blockwork in Croydon, Ringwood, Doncaster, Balwyn, Mooroolbark, Chirnside Park, Lilydale, Warranwood, Blackburn, and surrounding eastern suburbs.",
+    whereJamieWorks: true,
+    schema: {
+      serviceType: 'Garage and basement blockwork',
+      description:
+        'Structural garage and basement blockwork across Melbourne. Core-filled, steel-reinforced besser block walls built to engineering and council specification. Full supply and install. Fully insured.',
+    },
+    parent: {
+      slug: 'blocklaying-blockwork',
+      blurb:
+        'Garage and basement walls are one part of the structural blockwork Jamie builds. See the full range of core-filled and reinforced blocklaying, including block retaining walls.',
+    },
+    faqs: [
+      {
+        question: 'Does JC Brick & Blocklaying build basement walls in Melbourne?',
+        answer:
+          "Yes. Jamie builds basement and below-ground block walls for new homes and extensions across Melbourne's eastern suburbs, and travels further across greater Melbourne for larger projects. Every basement wall is built in core-filled, steel-reinforced besser block to the engineer's drawings, with the waterproofing and drainage detail followed exactly.",
+      },
+      {
+        question: 'Can you build a block garage wall on a boundary?',
+        answer:
+          'Yes. Boundary garage walls are common in Melbourne and Jamie builds them regularly. Boundary walls usually have specific requirements around height, setbacks and fire rating, so they need to be built to the engineering and the permit conditions. Jamie builds to spec and will flag anything on site that does not match the drawings before he starts.',
+      },
+      {
+        question: 'Who waterproofs a basement block wall?',
+        answer:
+          "Waterproofing is usually applied by a licensed waterproofer once the block wall is complete and core filled, and before the wall is backfilled. Jamie builds the wall with a clean, straight face on the earth side so the membrane can be applied properly, and coordinates the timing with your waterproofer and builder so nothing is backfilled before it's protected.",
+      },
+      {
+        question: 'How long does garage or basement blockwork take?',
+        answer:
+          'A single garage wall can be laid and core filled within a few days. A full basement usually takes one to two weeks of blocklaying, depending on the size, the amount of steel, and how many core fill pours are needed. Jamie gives you a clear timeline with the quote and lets you know as each stage is completed.',
+      },
+      {
+        question: 'Is JC Brick & Blocklaying insured for garage and basement blockwork?',
+        answer:
+          'Yes. JC Brick & Blocklaying is fully insured on every project, including garage, basement and below-ground structural blockwork. Insurance details are available on request before work begins.',
       },
     ],
   },

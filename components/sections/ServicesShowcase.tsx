@@ -5,11 +5,11 @@ import {
   Wrench,
   type LucideIcon,
 } from 'lucide-react'
+import { HOME_HERO_IMAGE } from '@/lib/home-images'
 import { Reveal } from '@/components/Reveal'
 import { Button } from '@/components/ui/Button'
 import { FramedImage } from '@/components/ui/FramedImage'
 import { ServiceStoryCard } from '@/components/ui/ServiceStoryCard'
-import { RetainingWallShowcase } from '@/components/sections/RetainingWallShowcase'
 
 export interface HomeService {
   title: string
@@ -28,6 +28,12 @@ const FIREPLACE_STATS = [
   { label: 'Full Supply & Install', sub: 'One quote, one tradie' },
   { label: '80 Mortar Colours', sub: 'Matched to your brickwork' },
   { label: 'Pizza Ovens Too', sub: 'Standalone or combined' },
+] as const
+
+const BLOCKWORK_STATS = [
+  { label: 'Core-Filled & Reinforced', sub: 'Steel and concrete in every wall' },
+  { label: 'Built to Engineering Spec', sub: 'Retaining, garage and basement walls' },
+  { label: 'Full Supply & Install', sub: 'Block, steel, concrete, one quote' },
 ] as const
 
 const REMEDIAL_FEATURES = [
@@ -155,9 +161,93 @@ function FireplaceShowcase({ service }: { service: HomeService }) {
   )
 }
 
-function RetainingWallShowcaseBlock({ service }: { service: HomeService }) {
-  const { title, description, href } = service
-  return <RetainingWallShowcase title={title} description={description} href={href} />
+/** Second pillar: equivalent weight to the fireplace block, mirrored layout. */
+function BlockworkShowcase({ service }: { service: HomeService }) {
+  const { Icon, title, description, href } = service
+
+  return (
+    <article>
+      <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+        <Reveal direction="left" className="lg:order-2">
+          <div className="relative">
+            <FramedImage
+              src="/images/blockwork/besser-block-retaining-wall-sloping-site-melbourne.jpg"
+              alt="Large besser block retaining wall on a sloping site, block retaining walls, Melbourne"
+              fill
+              sizes="(max-width: 1024px) 100vw, 45vw"
+              frameClassName="relative aspect-[4/5] rounded-2xl md:aspect-[5/6]"
+              border="orange"
+            />
+            <div className="absolute -bottom-6 -left-4 z-10 w-[42%] md:-bottom-8 md:-left-8">
+              <FramedImage
+                src={HOME_HERO_IMAGE.src}
+                alt={HOME_HERO_IMAGE.alt}
+                fill
+                sizes="200px"
+                frameClassName="relative aspect-square rounded-xl"
+              />
+            </div>
+          </div>
+
+          {/* zigzag accent, mirrored to the right */}
+          <svg
+            viewBox="0 0 120 12"
+            className="ml-auto mt-6 h-3 w-28 text-brand-orange"
+            aria-hidden="true"
+          >
+            <path
+              d="M0 6 L10 0 L20 6 L30 0 L40 6 L50 0 L60 6 L70 0 L80 6 L90 0 L100 6 L110 0 L120 6"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </Reveal>
+
+        <Reveal direction="right" delay={80} className="lg:order-1">
+          <div className="flex items-center gap-3">
+            <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-dark text-white shadow-lg shadow-brand-dark/25">
+              <Icon className="h-6 w-6" aria-hidden="true" />
+            </span>
+            <span className="font-display text-sm font-bold uppercase tracking-[0.2em] text-brand-grey">
+              Structural Blocklaying
+            </span>
+          </div>
+          <h3 className="mt-5 text-3xl font-bold leading-tight tracking-tight text-brand-dark md:text-4xl">
+            {title}
+          </h3>
+          <p className="mt-5 text-lg leading-relaxed text-brand-grey">{description}</p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <Button href={href} size="md">
+              Explore Blockwork
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Button>
+            <Button href="#quote" variant="ghost" size="md">
+              Get a Free Quote
+            </Button>
+          </div>
+        </Reveal>
+      </div>
+
+      <div className="mt-10 grid border-t border-brand-grey/15 pt-8 sm:grid-cols-3 md:pt-10">
+        {BLOCKWORK_STATS.map((stat, i) => (
+          <Reveal key={stat.label} delay={i * 60} className="px-6 py-6 md:px-10 md:py-7">
+            <div className="flex items-start gap-4">
+              <span className="mt-1 font-display text-2xl font-bold text-brand-orange/30">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <div>
+                <p className="font-semibold text-brand-dark">{stat.label}</p>
+                <p className="mt-0.5 text-sm text-brand-grey">{stat.sub}</p>
+              </div>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </article>
+  )
 }
 
 const REMEDIAL_IMAGES = [
@@ -248,7 +338,11 @@ function RemedialShowcase({ service }: { service: HomeService }) {
 }
 
 export function ServicesShowcase({ services }: ServicesShowcaseProps) {
-  const [first, second, third, ...remaining] = services
+  // Two pillars lead (fireplaces first, blockwork second), remedial keeps its feature
+  // treatment, and every other service renders as a card in canonical order.
+  const [first, second, ...rest] = services
+  const third = rest.find((s) => s.href === '/services/remedial-brickwork')
+  const remaining = rest.filter((s) => s !== third)
 
   return (
     <section className="brick-texture section-pad bg-brand-light">
@@ -260,7 +354,7 @@ export function ServicesShowcase({ services }: ServicesShowcaseProps) {
           </h2>
           <p className="mt-4 text-brand-grey">
             From a custom outdoor fireplace in the Yarra Valley to a structural block retaining wall
-            in Bayswater, Jamie handles it properly, start to finish.
+            in Bayswater, Jamie handles it properly, start to finish. Brick and block, one tradie.
           </p>
         </Reveal>
 
@@ -272,7 +366,7 @@ export function ServicesShowcase({ services }: ServicesShowcaseProps) {
           )}
           {second && (
             <Reveal direction="up" repeat delay={40}>
-              <RetainingWallShowcaseBlock service={second} />
+              <BlockworkShowcase service={second} />
             </Reveal>
           )}
           {third && (
