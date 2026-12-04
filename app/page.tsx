@@ -106,7 +106,7 @@ export default function HomePage() {
               className="mt-5 animate-[fade-up_800ms_var(--ease-out)_both] text-5xl font-bold leading-[0.95] tracking-[-0.02em] text-white md:text-6xl lg:text-7xl"
               style={{ animationDelay: '200ms' }}
             >
-              Melbourne&apos;s Trusted Bricklayer.{' '}
+              Melbourne&apos;s Trusted Bricklayer &amp; Blocklayer.{' '}
               <span className="text-brand-orange">Quality You Can See</span>, Service You&apos;ll
               Remember.
             </h1>
@@ -114,8 +114,9 @@ export default function HomePage() {
               className="mt-5 max-w-xl animate-[fade-up_600ms_var(--ease-out)_both] text-lg text-white/80"
               style={{ animationDelay: '400ms' }}
             >
-              21 years of bricklaying across Melbourne&apos;s east. Outdoor fireplaces, retaining
-              walls, heritage restoration, and more. Full supply and install. Free quotes.
+              21 years of bricklaying and blocklaying across Melbourne&apos;s east. Structural
+              blockwork, retaining walls, outdoor fireplaces and heritage restoration. Full supply
+              and install. Free quotes.
             </p>
             <div
               className="mt-8 flex animate-[fade-up_500ms_var(--ease-out)_both] flex-col gap-3 sm:flex-row"

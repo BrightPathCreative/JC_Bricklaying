@@ -5,7 +5,6 @@ import {
   Wrench,
   type LucideIcon,
 } from 'lucide-react'
-import { HOME_HERO_IMAGE } from '@/lib/home-images'
 import { Reveal } from '@/components/Reveal'
 import { Button } from '@/components/ui/Button'
 import { FramedImage } from '@/components/ui/FramedImage'
@@ -171,8 +170,8 @@ function BlockworkShowcase({ service }: { service: HomeService }) {
         <Reveal direction="left" className="lg:order-2">
           <div className="relative">
             <FramedImage
-              src="/images/blockwork/besser-block-retaining-wall-sloping-site-melbourne.jpg"
-              alt="Large besser block retaining wall on a sloping site, block retaining walls, Melbourne"
+              src="/images/blockwork/structural-blockwork-wall-steel-beams-melbourne-01.jpg"
+              alt="Tall structural block wall with steel beams and scaffolding, structural blockwork, Melbourne"
               fill
               sizes="(max-width: 1024px) 100vw, 45vw"
               frameClassName="relative aspect-[4/5] rounded-2xl md:aspect-[5/6]"
@@ -180,8 +179,8 @@ function BlockworkShowcase({ service }: { service: HomeService }) {
             />
             <div className="absolute -bottom-6 -left-4 z-10 w-[42%] md:-bottom-8 md:-left-8">
               <FramedImage
-                src={HOME_HERO_IMAGE.src}
-                alt={HOME_HERO_IMAGE.alt}
+                src="/images/blockwork/block-core-steel-reinforcement-close-up-melbourne.jpg"
+                alt="Vertical steel reinforcement in block cores with stringline, core-filled blockwork, Melbourne"
                 fill
                 sizes="200px"
                 frameClassName="relative aspect-square rounded-xl"

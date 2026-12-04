@@ -36,8 +36,9 @@ export const SERVICE_CARDS: ServiceCardData[] = [
     title: 'Blocklaying & Structural Blockwork',
     href: '/services/blocklaying-blockwork',
     Icon: Layers,
-    image: '/images/blockwork/besser-block-retaining-wall-sloping-site-melbourne.jpg',
-    imageAlt: 'Large besser block retaining wall on a sloping site, block retaining walls, Melbourne',
+    image: '/images/blockwork/structural-blockwork-wall-steel-beams-melbourne-01.jpg',
+    imageAlt:
+      'Tall structural block wall with steel beams and scaffolding, structural blockwork, Melbourne',
     description:
       "Blocklaying is half the name on the truck. Core-filled, steel-reinforced besser block walls built to the engineer's drawings: retaining walls, garage and basement walls, and structural walls across Melbourne. Full supply and install.",
   },
