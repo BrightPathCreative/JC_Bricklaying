@@ -74,9 +74,9 @@ export const SERVICE_CARDS: ServiceCardData[] = [
     title: 'Custom Mortar Matching',
     href: '/services/custom-mortar-matching',
     Icon: Palette,
-    image: '/images/services/custom-mortar-matching/custom-matched-mortar-joints-caulfield.jpg',
+    image: '/images/services/custom-mortar-matching/custom-matched-mortar-joints-elsternwick.jpg',
     imageAlt:
-      'Custom matched mortar joints blended into existing brickwork, mortar matching, Caulfield',
+      'Custom matched mortar joints blended into existing brickwork, mortar matching, Elsternwick',
     description:
       "80 custom mortar colours. If you're restoring heritage brickwork or extending an existing structure, getting the mortar right matters. Jamie has the tools, and the eye, to match it.",
   },
