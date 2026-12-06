@@ -251,8 +251,8 @@ function BlockworkShowcase({ service }: { service: HomeService }) {
 
 const REMEDIAL_IMAGES = [
   {
-    src: '/images/services/remedial-brickwork/04.jpg',
-    alt: 'helical bar crack stitching on a brick wall — jc brick and blocklaying melbourne',
+    src: '/images/services/remedial-brickwork/helical-bar-crack-stitching-grout-bayswater.jpg',
+    alt: 'Helical bar bedded into grout across a cracked brick wall, crack stitching, Bayswater',
   },
   {
     src: '/images/services/remedial-brickwork/02.jpg',
@@ -263,8 +263,8 @@ const REMEDIAL_IMAGES = [
     alt: 'crack stitch repair on dark grey brickwork — jc brick and blocklaying melbourne',
   },
   {
-    src: '/images/services/remedial-brickwork/06.jpg',
-    alt: 'remedial mortar reinstatement on cracked brickwork — jc brick and blocklaying melbourne',
+    src: '/images/services/remedial-brickwork/grinding-out-cracked-mortar-joint-heathmont.jpg',
+    alt: 'Grinding out a cracked mortar joint ready for reinstatement, mortar removal, Heathmont',
   },
 ] as const
 

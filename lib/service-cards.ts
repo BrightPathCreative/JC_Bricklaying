@@ -74,8 +74,9 @@ export const SERVICE_CARDS: ServiceCardData[] = [
     title: 'Custom Mortar Matching',
     href: '/services/custom-mortar-matching',
     Icon: Palette,
-    image: '/images/services/custom-mortar-matching/12.jpg',
-    imageAlt: SERVICE_HERO['custom-mortar-matching'].alt,
+    image: '/images/services/custom-mortar-matching/custom-matched-mortar-joints-caulfield.jpg',
+    imageAlt:
+      'Custom matched mortar joints blended into existing brickwork, mortar matching, Caulfield',
     description:
       "80 custom mortar colours. If you're restoring heritage brickwork or extending an existing structure, getting the mortar right matters. Jamie has the tools, and the eye, to match it.",
   },
@@ -92,8 +93,8 @@ export const SERVICE_CARDS: ServiceCardData[] = [
     title: 'Feature Walls & Front Fences',
     href: '/services/feature-walls-front-fences',
     Icon: Fence,
-    image: '/images/services/feature-walls-front-fences/04.jpg',
-    imageAlt: SERVICE_HERO['feature-walls-front-fences'].alt,
+    image: '/images/services/feature-walls-front-fences/long-block-front-fence-caulfield-south.jpg',
+    imageAlt: 'Long block front fence running the width of a property, front fences, Caulfield South',
     description:
       'From internal feature walls to architectural front fences, statement brickwork that sets the tone for the whole property. Full supply and install, matched to your home.',
   },
